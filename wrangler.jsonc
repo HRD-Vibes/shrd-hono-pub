@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hono-template",
+  "main": "./src/index.tsx",
+  "compatibility_date": "2025-08-03",
+  "workers_dev": false,
+  "observability": { "enabled": true }
+}

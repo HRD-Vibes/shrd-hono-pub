@@ -1,0 +1,8 @@
+{
+  "features": {
+    "d1": true,
+    "kv": true,
+    "r2": true,
+    "queues": true
+  }
+}

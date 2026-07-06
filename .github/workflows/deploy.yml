@@ -1,0 +1,16 @@
+name: Deploy
+
+# Thin caller — the full pipeline lives in the central CI repo.
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  pipeline:
+    uses: HRD-Vibes/shrd-ci-workflows/.github/workflows/hono-deploy.yml@main
+    secrets: inherit
