@@ -1,0 +1,27 @@
+name: Migrate
+
+# Thin caller — runs the central migrate workflow (dry run + remote apply) on demand.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        type: choice
+        required: true
+        options: [dev, main]
+      migration_file:
+        description: Specific migration file to run (e.g. 0002_add_users.sql). Leave empty to apply all pending.
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  migrate:
+    uses: HRD-Vibes/shrd-ci-workflows/.github/workflows/hono-migrate.yml@main
+    with:
+      environment: ${{ inputs.environment }}
+      migration_file: ${{ inputs.migration_file }}
+    secrets: inherit

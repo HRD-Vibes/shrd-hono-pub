@@ -1,0 +1,16 @@
+name: Security Check
+
+# Thin caller — runs the central security check on PRs and on demand.
+# (Push is already covered inside the deploy pipeline, so it's not triggered here.)
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    uses: HRD-Vibes/shrd-ci-workflows/.github/workflows/hono-security-check.yml@main
+    secrets: inherit
